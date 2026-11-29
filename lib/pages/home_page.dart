@@ -66,22 +66,12 @@ class HomePage extends ConsumerWidget {
               ),
               const Gap(12),
               HomeMenuButton(
-                icon: Icons.style,
-                label: 'デッキ編集',
-                description: '${homeState.deckCount}個のデッキ',
-                color: AppColor.primary,
-                onTap: () => context.router.push(const DeckEditorRoute()),
-              ),
-              const Gap(12),
-              HomeMenuButton(
                 icon: Icons.collections_bookmark,
                 label: 'カード一覧',
-                description: '所持カードを確認',
+                description: '全カードを確認',
                 color: AppColor.statEnvironment,
-                onTap: () {
-                  // Navigate to card collection (using card detail for now)
-                  context.router.push(const DeckEditorRoute());
-                },
+                onTap: () =>
+                    context.router.push(const CardCollectionRoute()),
               ),
               const Gap(24),
 
@@ -105,8 +95,8 @@ class HomePage extends ConsumerWidget {
                       ),
                     ),
                     const Gap(8),
-                    _buildTip('1. デッキ編集で20枚のカードを選択'),
-                    _buildTip('2. バトルで難易度を選んで対戦開始'),
+                    _buildTip('1. バトルで難易度を選んで対戦開始'),
+                    _buildTip('2. 全20枚からランダムにカードが配られる'),
                     _buildTip('3. 政策カードで7つのステータスを管理'),
                     _buildTip('4. 15ターンで国力スコアを競おう'),
                   ],

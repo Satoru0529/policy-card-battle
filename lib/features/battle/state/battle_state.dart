@@ -2,8 +2,10 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 import 'package:policy_card_battle/core/constant/ai_difficulty.dart';
 import 'package:policy_card_battle/core/constant/game_phase.dart';
+import 'package:policy_card_battle/features/battle/entity/ai_action_info.dart';
 import 'package:policy_card_battle/features/battle/entity/battle_result_info.dart';
 import 'package:policy_card_battle/features/battle/entity/player_state_info.dart';
+import 'package:policy_card_battle/features/card/entity/card_info.dart';
 import 'package:policy_card_battle/features/event/entity/event_info.dart';
 
 part 'battle_state.freezed.dart';
@@ -22,6 +24,11 @@ abstract class BattleState with _$BattleState {
     BattleResultInfo? battleResult,
     EventInfo? currentEvent,
     @Default([]) List<String> battleLog,
+    // AI action queue for step-by-step presentation
+    @Default([]) List<AiActionInfo> pendingAiActions,
+    AiActionInfo? currentAiAction,
+    // Last played card for play animation
+    CardInfo? lastPlayedCard,
   }) = _BattleState;
 
   const BattleState._();

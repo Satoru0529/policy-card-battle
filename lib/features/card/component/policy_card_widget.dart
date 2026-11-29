@@ -71,6 +71,8 @@ class PolicyCardWidget extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
+                    Icon(card.icon, size: compact ? 14 : 18, color: card.rarity.color),
+                    const SizedBox(width: 4),
                     Expanded(
                       child: Text(
                         card.name,

@@ -10,7 +10,6 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await HiveBoxes.initialize();
 
-  final deckBox = await HiveBoxes.openDeckBox();
   final profileBox = await HiveBoxes.openProfileBox();
 
   await SystemChrome.setPreferredOrientations([
@@ -21,7 +20,6 @@ void main() async {
   runApp(
     ProviderScope(
       overrides: [
-        deckBoxProvider.overrideWithValue(deckBox),
         profileBoxProvider.overrideWithValue(profileBox),
       ],
       child: const App(),

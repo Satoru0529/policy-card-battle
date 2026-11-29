@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -9,18 +10,15 @@ import 'package:policy_card_battle/core/constant/game_phase.dart';
 import 'package:policy_card_battle/core/router/app_router.dart';
 import 'package:policy_card_battle/features/battle/component/battle_board_widget.dart';
 import 'package:policy_card_battle/features/battle/provider/game_controller.dart';
-import 'package:policy_card_battle/features/card/entity/card_info.dart';
 import 'package:policy_card_battle/features/event/component/event_dialog_widget.dart';
 
 @RoutePage()
 class BattlePage extends ConsumerStatefulWidget {
   const BattlePage({
     super.key,
-    required this.deckCards,
     required this.difficulty,
   });
 
-  final List<CardInfo> deckCards;
   final AiDifficulty difficulty;
 
   @override
@@ -37,7 +35,6 @@ class _BattlePageState extends ConsumerState<BattlePage> {
       if (!_initialized) {
         _initialized = true;
         ref.read(gameControllerProvider.notifier).startBattle(
-              playerDeckCards: widget.deckCards,
               difficulty: widget.difficulty,
             );
       }
@@ -78,7 +75,8 @@ class _BattlePageState extends ConsumerState<BattlePage> {
           child: stateAsync.whenWidget(
             data: (battleState) {
               // Show result page when battle is over
-              if (battleState.isBattleOver && battleState.battleResult != null) {
+              if (battleState.isBattleOver &&
+                  battleState.battleResult != null) {
                 WidgetsBinding.instance.addPostFrameCallback((_) {
                   context.router.replace(
                     ResultRoute(result: battleState.battleResult!),
@@ -97,6 +95,7 @@ class _BattlePageState extends ConsumerState<BattlePage> {
                     builder: (_) => EventDialogWidget(
                       event: battleState.currentEvent!,
                       onChoiceSelected: (choice) {
+                        HapticFeedback.mediumImpact();
                         Navigator.of(context).pop();
                         ref
                             .read(gameControllerProvider.notifier)
@@ -114,6 +113,16 @@ class _BattlePageState extends ConsumerState<BattlePage> {
                 },
                 onEndTurn: () {
                   ref.read(gameControllerProvider.notifier).endPlayerTurn();
+                },
+                onAiActionAdvance: () {
+                  ref
+                      .read(gameControllerProvider.notifier)
+                      .advanceAiAction();
+                },
+                onCardBannerDismissed: () {
+                  ref
+                      .read(gameControllerProvider.notifier)
+                      .clearLastPlayedCard();
                 },
               );
             },

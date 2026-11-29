@@ -48,6 +48,8 @@ class CardDetailPage extends StatelessWidget {
                 ),
                 child: Column(
                   children: [
+                    Icon(card.icon, size: 48, color: card.rarity.color),
+                    const Gap(8),
                     Text(
                       card.name,
                       style: const TextStyle(

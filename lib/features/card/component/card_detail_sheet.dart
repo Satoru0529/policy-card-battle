@@ -44,6 +44,15 @@ class CardDetailSheet extends StatelessWidget {
           const Gap(16),
           Row(
             children: [
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: card.rarity.color.withValues(alpha: 0.15),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(card.icon, size: 32, color: card.rarity.color),
+              ),
+              const Gap(12),
               Expanded(
                 child: Text(
                   card.name,

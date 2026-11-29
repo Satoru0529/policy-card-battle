@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 import 'package:policy_card_battle/core/constant/card_rarity.dart';
 import 'package:policy_card_battle/core/constant/stat_type.dart';
 import 'package:policy_card_battle/features/card/entity/card_effect_info.dart';
@@ -32,6 +34,7 @@ class CardMasterData {
           actionCost: 2,
           category: categoryEconomy,
           flavorText: '「国民の財布を豊かにすれば、経済は自然と回る」',
+          icon: Icons.savings,
         ),
         const CardInfo(
           id: 'eco_02',
@@ -46,6 +49,7 @@ class CardMasterData {
           actionCost: 1,
           category: categoryEconomy,
           flavorText: '「道路を作れば、人も物も動き出す」',
+          icon: Icons.construction,
         ),
         const CardInfo(
           id: 'eco_03',
@@ -60,6 +64,7 @@ class CardMasterData {
           actionCost: 1,
           category: categoryEconomy,
           flavorText: '「自由な市場こそが最大の原動力だ」',
+          icon: Icons.lock_open,
         ),
         const CardInfo(
           id: 'eco_04',
@@ -75,6 +80,7 @@ class CardMasterData {
           actionCost: 3,
           category: categoryEconomy,
           flavorText: '「未来への投資を恐れてはならない」',
+          icon: Icons.rocket_launch,
         ),
         const CardInfo(
           id: 'eco_05',
@@ -89,6 +95,7 @@ class CardMasterData {
           actionCost: 1,
           category: categoryEconomy,
           flavorText: '「痛みを伴う改革もまた必要だ」',
+          icon: Icons.receipt_long,
         ),
       ];
 
@@ -107,6 +114,7 @@ class CardMasterData {
           actionCost: 2,
           category: categorySocial,
           flavorText: '「未来の世代に借金を残すわけにはいかない」',
+          icon: Icons.account_balance_wallet,
         ),
         const CardInfo(
           id: 'soc_02',
@@ -121,6 +129,7 @@ class CardMasterData {
           actionCost: 1,
           category: categorySocial,
           flavorText: '「子どもは国の宝だ」',
+          icon: Icons.child_care,
         ),
         const CardInfo(
           id: 'soc_03',
@@ -136,6 +145,7 @@ class CardMasterData {
           actionCost: 3,
           category: categorySocial,
           flavorText: '「健康は全ての人の権利である」',
+          icon: Icons.local_hospital,
         ),
         const CardInfo(
           id: 'soc_04',
@@ -150,6 +160,7 @@ class CardMasterData {
           actionCost: 2,
           category: categorySocial,
           flavorText: '「教育こそが国家百年の計」',
+          icon: Icons.menu_book,
         ),
         const CardInfo(
           id: 'soc_05',
@@ -164,6 +175,7 @@ class CardMasterData {
           actionCost: 1,
           category: categorySocial,
           flavorText: '「お年寄りを大切にする社会は強い」',
+          icon: Icons.volunteer_activism,
         ),
       ];
 
@@ -181,6 +193,7 @@ class CardMasterData {
           actionCost: 2,
           category: categorySecurity,
           flavorText: '「平和を守るには力が必要だ」',
+          icon: Icons.military_tech,
         ),
         const CardInfo(
           id: 'sec_02',
@@ -195,6 +208,7 @@ class CardMasterData {
           actionCost: 1,
           category: categorySecurity,
           flavorText: '「ペンは剣よりも強し」',
+          icon: Icons.handshake,
         ),
         const CardInfo(
           id: 'sec_03',
@@ -209,6 +223,7 @@ class CardMasterData {
           actionCost: 1,
           category: categorySecurity,
           flavorText: '「見えない脅威にこそ備えよ」',
+          icon: Icons.security,
         ),
         const CardInfo(
           id: 'sec_04',
@@ -224,6 +239,7 @@ class CardMasterData {
           actionCost: 2,
           category: categorySecurity,
           flavorText: '「世界の友人は、最強の同盟者だ」',
+          icon: Icons.public,
         ),
         const CardInfo(
           id: 'sec_05',
@@ -239,6 +255,7 @@ class CardMasterData {
           actionCost: 3,
           category: categorySecurity,
           flavorText: '「国を守るためなら、あらゆる手段を講じる」',
+          icon: Icons.gavel,
         ),
       ];
 
@@ -257,6 +274,7 @@ class CardMasterData {
           actionCost: 2,
           category: categoryEnvironment,
           flavorText: '「太陽と風が、未来のエネルギーだ」',
+          icon: Icons.solar_power,
         ),
         const CardInfo(
           id: 'env_02',
@@ -271,6 +289,7 @@ class CardMasterData {
           actionCost: 1,
           category: categoryEnvironment,
           flavorText: '「地球を守ることは、人を守ること」',
+          icon: Icons.factory,
         ),
         const CardInfo(
           id: 'env_03',
@@ -286,6 +305,7 @@ class CardMasterData {
           actionCost: 3,
           category: categoryEnvironment,
           flavorText: '「グリーンな成長こそ、真の繁栄への道」',
+          icon: Icons.forest,
         ),
         const CardInfo(
           id: 'env_04',
@@ -301,6 +321,7 @@ class CardMasterData {
           actionCost: 1,
           category: categoryEnvironment,
           flavorText: '「汚染者が負担するのは当然のこと」',
+          icon: Icons.co2,
         ),
         const CardInfo(
           id: 'env_05',
@@ -315,6 +336,7 @@ class CardMasterData {
           actionCost: 1,
           category: categoryEnvironment,
           flavorText: '「自然を守ることは、未来を守ること」',
+          icon: Icons.landscape,
         ),
       ];
 }

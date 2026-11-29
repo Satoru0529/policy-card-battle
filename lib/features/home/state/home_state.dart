@@ -8,6 +8,5 @@ part 'home_state.freezed.dart';
 abstract class HomeState with _$HomeState {
   const factory HomeState({
     @Default(PlayerProfileInfo()) PlayerProfileInfo profile,
-    @Default(0) int deckCount,
   }) = _HomeState;
 }

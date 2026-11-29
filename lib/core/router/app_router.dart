@@ -1,5 +1,4 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -10,7 +9,7 @@ import 'package:policy_card_battle/features/card/entity/card_info.dart';
 import 'package:policy_card_battle/pages/home_page.dart';
 import 'package:policy_card_battle/pages/battle_setup_page.dart';
 import 'package:policy_card_battle/pages/battle_page.dart';
-import 'package:policy_card_battle/pages/deck_editor_page.dart';
+import 'package:policy_card_battle/pages/card_collection_page.dart';
 import 'package:policy_card_battle/pages/card_detail_page.dart';
 import 'package:policy_card_battle/pages/result_page.dart';
 
@@ -43,8 +42,8 @@ class AppRouter extends RootStackRouter {
           path: '/battle',
         ),
         AutoRoute(
-          page: DeckEditorRoute.page,
-          path: '/deck-editor',
+          page: CardCollectionRoute.page,
+          path: '/card-collection',
         ),
         AutoRoute(
           page: CardDetailRoute.page,
